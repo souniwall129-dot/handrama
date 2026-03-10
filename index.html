@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HanDrama – Votre univers Kdrama</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --accent: #e8365d;
+    --accent2: #ff8fab;
+    --gold: #f5c842;
+    --text: #f0eef8;
+    --muted: #8884a0;
+    --border: rgba(232,54,93,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: linear-gradient(to bottom, rgba(10,10,15,0.95), transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .logo {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -1px;
+  }
+
+  .logo span {
+    color: var(--accent);
+  }
+
+  .logo-sub {
+    font-size: 0.55rem;
+    letter-spacing: 4px;
+    color: var(--muted);
+    display: block;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: -4px;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: var(--text); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn-search {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+  }
+
+  .btn-search:hover { color: var(--accent); }
+
+  .btn-signin {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .btn-signin:hover {
+    background: #c42e50;
+    transform: translateY(-1px);
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 60px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a0a14 40%, #0d0a20 100%);
+  }
+
+  .hero-gradient {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(232,54,93,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(100,60,180,0.1) 0%, transparent 50%);
+  }
+
+  /* Korean decorative element */
+  .hero-deco {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18rem;
+    font-family: 'Nanum Myeongjo', serif;
+    color: rgba(232,54,93,0.04);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232,54,93,0.15);
+    border: 1px solid rgba(232,54,93,0.3);
+    color: var(--accent2);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .hero-badge::before {
+    content: '▶';
+    font-size: 0.6rem;
+  }
+
+  .hero h1 {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 18px;
+    letter-spacing: -2px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 32px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: #c42e50;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(232,54,93,0.3);
+  }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.1);
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px;
+    bottom: 80px;
+    display: flex;
+    gap: 40px;
+    z-index: 2;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 70px 60px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .section-title span {
+    color: var(--accent);
+  }
+
+  .see-all {
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+
+  .see-all:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* DRAMA CARDS */
+  .dramas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .drama-card {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    group: true;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .drama-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(232,54,93,0.2);
+  }
+
+  .drama-card:nth-child(1) { animation-delay: 0.1s; }
+  .drama-card:nth-child(2) { animation-delay: 0.15s; }
+  .drama-card:nth-child(3) { animation-delay: 0.2s; }
+  .drama-card:nth-child(4) { animation-delay: 0.25s; }
+  .drama-card:nth-child(5) { animation-delay: 0.3s; }
+  .drama-card:nth-child(6) { animation-delay: 0.35s; }
+
+  .drama-poster {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    display: block;
+    background: var(--card);
+  }
+
+  .drama-poster-placeholder {
+    width: 100%;
+    aspect-ratio: 2/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    background: linear-gradient(135deg, var(--card), var(--surface));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .drama-poster-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(232,54,93,0.08));
+  }
+
+  .drama-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,10,15,0.97) 0%, rgba(10,10,15,0.4) 50%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px;
+  }
+
+  .drama-card:hover .drama-overlay {
+    opacity: 1;
+  }
+
+  .drama-play {
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    transform: scale(0.8);
+    transition: transform 0.3s;
+  }
+
+  .drama-card:hover .drama-play {
+    transform: scale(1);
+  }
+
+  .drama-info {
+    padding: 12px 4px 4px;
+  }
+
+  .drama-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .drama-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .drama-rating {
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .drama-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .drama-badge.new { background: #2ecc71; }
+  .drama-badge.top { background: var(--gold); color: #000; }
+
+  /* FEATURED SECTION */
+  .featured {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .featured-main {
+    grid-row: span 2;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    min-height: 420px;
+    display: flex;
+    align-items: flex-end;
+    background: linear-gradient(135deg, #1a0a1a, #0a101a);
+    transition: transform 0.3s;
+  }
+
+  .featured-main:hover { transform: scale(1.01); }
+
+  .featured-main-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(232,54,93,0.15), rgba(60,30,120,0.2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+  }
+
+  .featured-main-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,10,15,0.95) 0%, transparent 60%);
+  }
+
+  .featured-main-content {
+    position: relative;
+    z-index: 2;
+    padding: 28px;
+  }
+
+  .featured-small {
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .featured-small:hover {
+    border-color: rgba(232,54,93,0.4);
+    background: rgba(232,54,93,0.05);
+  }
+
+  .featured-small-poster {
+    width: 70px;
+    height: 100px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .featured-small-info { flex: 1; }
+  .featured-small-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .featured-small-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* GENRES */
+  .genres-strip {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+
+  .genres-strip::-webkit-scrollbar { display: none; }
+
+  .genre-pill {
+    flex-shrink: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+
+  .genre-pill:hover, .genre-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 50px 60px 30px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin-top: 12px;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s;
+    opacity: 0.7;
+  }
+
+  .footer-col a:hover { color: var(--accent); opacity: 1; }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p {
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  .footer-lang {
+    display: flex;
+    gap: 16px;
+  }
+
+  .footer-lang span {
+    color: var(--muted);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .footer-lang span:hover { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* SEARCH BAR */
+  .search-bar {
+    max-width: 600px;
+    margin: 0 auto 50px;
+    position: relative;
+  }
+
+  .search-bar input {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 50px 14px 20px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .search-bar input::placeholder { color: var(--muted); }
+  .search-bar input:focus { border-color: var(--accent); }
+
+  .search-bar button {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    nav ul { display: none; }
+    .hero { padding: 0 20px 60px; }
+    .hero-stats { right: 20px; bottom: 60px; gap: 24px; }
+    section { padding: 50px 20px; }
+    .featured-grid { grid-template-columns: 1fr; }
+    .featured-main { grid-row: span 1; }
+    footer { padding: 40px 20px 20px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">
+    Han<span>Drama</span>
+    <span class="logo-sub">한국 드라마</span>
+  </div>
+  <ul>
+    <li><a href="#">Accueil</a></li>
+    <li><a href="#">Catalogue</a></li>
+    <li><a href="#">Nouveautés</a></li>
+    <li><a href="#">Top 100</a></li>
+    <li><a href="#">Ma liste</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-search">🔍</button>
+    <button class="btn-signin">Connexion</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-deco">드라마</div>
+
+  <div class="hero-content">
+    <div class="hero-badge">À la une cette semaine</div>
+    <h1>Plongez dans l'univers des <em>Kdramas</em></h1>
+    <p>Des centaines de dramas coréens en streaming — romance, thriller, historique, fantastique. Sous-titrés en français.</p>
+    <div class="hero-actions">
+      <button class="btn-primary">▶ &nbsp;Regarder maintenant</button>
+      <button class="btn-secondary">Voir le catalogue</button>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">2 400+</span>
+      <span class="stat-label">Dramas</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">120+</span>
+      <span class="stat-label">Exclusivités</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">HD</span>
+      <span class="stat-label">Qualité</span>
+    </div>
+  </div>
+</div>
+
+<!-- GENRES -->
+<section style="padding-bottom: 0;">
+  <div class="genres-strip">
+    <div class="genre-pill active">Tous</div>
+    <div class="genre-pill">Romance 💕</div>
+    <div class="genre-pill">Thriller 🔪</div>
+    <div class="genre-pill">Historique ⚔️</div>
+    <div class="genre-pill">Fantastique ✨</div>
+    <div class="genre-pill">Comédie 😄</div>
+    <div class="genre-pill">Familial 🏠</div>
+    <div class="genre-pill">Action 💥</div>
+    <div class="genre-pill">Mystère 🕵️</div>
+    <div class="genre-pill">School drama 📚</div>
+    <div class="genre-pill">Medical 🏥</div>
+    <div class="genre-pill">Legal ⚖️</div>
+  </div>
+</section>
+
+<!-- TENDANCES -->
+<section>
+  <div class="section-header">
+    <h2 class="section-title">Tendances <span>cette semaine</span></h2>
+    <a href="#" class="see-all">Voir tout →</a>
+  </div>
+
+  <div class="dramas-grid">
+    <!-- Card 1 -->
+    <div class="drama-card">
+      <div class="drama-badge top">Top 1</div>
+      <img class="drama-poster" src="https://image.tmdb.org/t/p/w342/bGZn5RVzMMXju4ev5sRgu1bCndi.jpg" alt="Lovely Runner" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="drama-poster-placeholder" style="display:none;">🌸</div>
+      <div class="drama-overlay">
+        <div class="drama-play">▶</div>
+        <div style="font-size:0.78rem; color: var(--muted); margin-bottom:6px;">16 épisodes · 2024</div>
+      </div>
+      <div class="drama-info">
+        <div class="drama-title">Lovely Runner</div>
+        <div class="drama-meta">
+          <span class="drama-rating">★ 9.4</span>
+          <span>Romance · Voyage dans le temps</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="drama-card">
+      <div class="drama-badge new">Nouveau</div>
+      <img class="drama-poster" src="https://image.tmdb.org/t/p/w342/iFlRm3B7HB8EUzpNGbFSFqgv7SO.jpg" alt="Goblin" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="drama-poster-placeholder" style="display:none;">🌙</div>
+      <div class="drama-overlay">
+        <div class="drama-play">▶</div>
+        <div style="font-size:0.78rem; color: var(--muted); margin-bottom:6px;">16 épisodes · 2016</div>
+      </div>
+      <div class="drama-info">
+        <div class="drama-title">Goblin</div>
+        <div class="drama-meta">
+          <span class="drama-rating">★ 9.4</span>
+          <span>Fantastique · Romance</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="drama-card">
+      <img class="drama-poster" src="https://image.tmdb.org/t/p/w342/1Lh9LER4xRQ3INFFi2dfS2hpRwv.jpg" alt="Kingdom" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="drama-poster-placeholder" style="display:none;">🗡️</div>
+      <div class="drama-overlay">
+        <div class="drama-play">▶</div>
+        <div style="font-size:0.78rem; color: var(--muted); margin-bottom:6px;">6 épisodes · 2019</div>
+      </div>
+      <div class="drama-info">
+        <div class="drama-title">Kingdom</div>
+        <div class="drama-meta">
+          <span class="drama-rating">★ 9.1</span>
+          <span>Historique · Action</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="drama-card">
+      <div class="drama-badge">Netflix</div>
+      <img class="drama-poster" src="https://image.tmdb.org/t/p/w342/qBpoOzCdeBLMSKuFZNH7lHJJDpj.jpg" alt="The Glory" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="drama-poster-placeholder" style="display:none;">🕵️</div>
+      <div class="drama-overlay">
+        <div class="drama-play">▶</div>
+        <div style="font-size:0.78rem; color: var(--muted); margin-bottom:6px;">16 épisodes · 2022</div>
+      </div>
+      <div class="drama-info">
+        <div class="drama-title">The Glory</div>
+        <div class="drama-meta">
+          <span class="drama-rating">★ 9.5</span>
+          <span>Thriller · Drame</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="drama-card">
+      <img class="drama-poster" src="https://image.tmdb.org/t/p/w342/mWhfHj7xgLJEHnDzGqt2g7mDiSp.jpg" alt="Crash Landing on You" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="drama-poster-placeholder" style="display:none;">💼</div>
+      <div class="drama-overlay">
+        <div class="drama-play">▶</div>
+        <div style="font-size:0.78rem; color: var(--muted); margin-bottom:6px;">16 épisodes · 2019</div>
+      </div>
+      <div class="drama-info">
+        <div class="drama-title">Crash Landing on You</div>
+        <div class="drama-meta">
+          <span class="drama-rating">★ 9.3</span>
+          <span>Romance · Comédie</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="drama-card">
+      <div class="drama-badge new">Nouveau</div>
+      <img class="drama-poster" src="https://image.tmdb.org/t/p/w342/wH4JZBekWHxbmJmFDMC9fZFjdvV.jpg" alt="My Mister" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="drama-poster-placeholder" style="display:none;">🌊</div>
+      <div class="drama-overlay">
+        <div class="drama-play">▶</div>
+        <div style="font-size:0.78rem; color: var(--muted); margin-bottom:6px;">16 épisodes · 2018</div>
+      </div>
+      <div class="drama-info">
+        <div class="drama-title">My Mister</div>
+        <div class="drama-meta">
+          <span class="drama-rating">★ 9.6</span>
+          <span>Drame · Slice of life</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured">
+  <div class="section-header">
+    <h2 class="section-title">Coups de <span>cœur</span> HanDrama</h2>
+    <a href="#" class="see-all">Voir tout →</a>
+  </div>
+  <div class="featured-grid">
+    <div class="featured-main">
+      <div class="featured-main-bg" style="padding:0; overflow:hidden;">
+        <img src="https://image.tmdb.org/t/p/w500/iFlRm3B7HB8EUzpNGbFSFqgv7SO.jpg" alt="Goblin" style="width:100%;height:100%;object-fit:cover;opacity:0.5;">
+      </div>
+      <div class="featured-main-overlay"></div>
+      <div class="featured-main-content">
+        <div class="hero-badge" style="margin-bottom:12px;">Exclusivité HanDrama</div>
+        <h3 style="font-family: 'Nanum Myeongjo', serif; font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.5px;">Joseon Noir</h3>
+        <p style="color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin-bottom: 16px;">Dans la Corée du XVIIe siècle, un détective royal enquête sur une série de meurtres mystérieux qui ébranlent la cour royale.</p>
+        <button class="btn-primary" style="font-size: 0.82rem; padding: 10px 22px;">▶ &nbsp;Regarder</button>
+      </div>
+    </div>
+
+    <div class="featured-small">
+      <div class="featured-small-poster" style="padding:0;overflow:hidden;">
+        <img src="https://image.tmdb.org/t/p/w185/wH4JZBekWHxbmJmFDMC9fZFjdvV.jpg" alt="My Mister" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+      </div>
+      <div class="featured-small-info">
+        <div class="featured-small-title">My Mister</div>
+        <div class="drama-meta" style="margin-bottom: 6px;">
+          <span class="drama-rating">★ 9.6</span>
+          <span>Drame · 2018</span>
+        </div>
+        <div class="featured-small-desc">Une jeune femme à la vie difficile et un homme d'âge mûr en crise se comprennent sans se le dire.</div>
+      </div>
+    </div>
+
+    <div class="featured-small">
+      <div class="featured-small-poster" style="padding:0;overflow:hidden;">
+        <img src="https://image.tmdb.org/t/p/w185/qBpoOzCdeBLMSKuFZNH7lHJJDpj.jpg" alt="Goblin" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+      </div>
+      <div class="featured-small-info">
+        <div class="featured-small-title">Goblin</div>
+        <div class="drama-meta" style="margin-bottom: 6px;">
+          <span class="drama-rating">★ 9.4</span>
+          <span>Fantastique · 2016</span>
+        </div>
+        <div class="featured-small-desc">Un guerrier immortel cherche sa fiancée destinée à mettre fin à sa malédiction éternelle.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOUVEAUX ÉPISODES -->
+<section>
+  <div class="section-header">
+    <h2 class="section-title">Nouveaux <span>épisodes</span> disponibles</h2>
+    <a href="#" class="see-all">Voir tout →</a>
+  </div>
+
+  <div class="dramas-grid">
+    <div class="drama-card">
+      <div class="drama-badge new">Ép. 12</div>
+      <img class="drama-poster" src="https://image.tmdb.org/t/p/w342/hjFHKTgqPNKflSBOMvhEqyFEhAK.jpg" alt="Twenty-Five Twenty-One" onerror="this.style.display='none'">
+      <div class="drama-overlay"><div class="drama-play">▶</div></div>
+      <div class="drama-info">
+        <div class="drama-title">Twenty-Five Twenty-One</div>
+        <div class="drama-meta"><span class="drama-rating">★ 9.0</span><span>Romance · Sport</span></div>
+      </div>
+    </div>
+    <div class="drama-card">
+      <div class="drama-badge new">Ép. 8</div>
+      <img class="drama-poster" src="https://image.tmdb.org/t/p/w342/jFqOFItIkb5wT6fzaXXMNmLsL4C.jpg" alt="Vincenzo" onerror="this.style.display='none'">
+      <div class="drama-overlay"><div class="drama-play">▶</div></div>
+      <div class="drama-info">
+        <div class="drama-title">Vincenzo</div>
+        <div class="drama-meta"><span class="drama-rating">★ 9.2</span><span>Action · Comédie</span></div>
+      </div>
+    </div>
+    <div class="drama-card">
+      <div class="drama-badge new">Ép. 4</div>
+      <img class="drama-poster" src="https://image.tmdb.org/t/p/w342/bGZn5RVzMMXju4ev5sRgu1bCndi.jpg" alt="Doctor Slump" onerror="this.style.display='none'">
+      <div class="drama-overlay"><div class="drama-play">▶</div></div>
+      <div class="drama-info">
+        <div class="drama-title">Doctor Slump</div>
+        <div class="drama-meta"><span class="drama-rating">★ 8.8</span><span>Romance · Médical</span></div>
+      </div>
+    </div>
+    <div class="drama-card">
+      <div class="drama-badge new">Ép. 6</div>
+      <img class="drama-poster" src="https://image.tmdb.org/t/p/w342/mWhfHj7xgLJEHnDzGqt2g7mDiSp.jpg" alt="Mask Girl" onerror="this.style.display='none'">
+      <div class="drama-overlay"><div class="drama-play">▶</div></div>
+      <div class="drama-info">
+        <div class="drama-title">Mask Girl</div>
+        <div class="drama-meta"><span class="drama-rating">★ 8.6</span><span>Thriller · Drame</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Han<span>Drama</span><span class="logo-sub">한국 드라마</span></div>
+      <p>La plateforme de référence pour les fans de dramas coréens francophones. Sous-titres en français, VOSTFR et VF disponibles.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#">Accueil</a></li>
+        <li><a href="#">Catalogue</a></li>
+        <li><a href="#">Nouveautés</a></li>
+        <li><a href="#">Top 100</a></li>
+        <li><a href="#">Calendrier</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Genres</h4>
+      <ul>
+        <li><a href="#">Romance</a></li>
+        <li><a href="#">Thriller</a></li>
+        <li><a href="#">Historique</a></li>
+        <li><a href="#">Fantastique</a></li>
+        <li><a href="#">Comédie</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Aide</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">CGU</a></li>
+        <li><a href="#">Confidentialité</a></li>
+        <li><a href="#">Discord</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 HanDrama — Fait avec ❤️ pour les fans de Kdrama</p>
+    <div class="footer-lang">
+      <span>🇫🇷 Français</span>
+      <span>🇰🇷 한국어</span>
+      <span>🇬🇧 English</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Genre pills active state
+  document.querySelectorAll('.genre-pill').forEach(pill => {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Scroll fade-in for cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.drama-card, .featured-small').forEach(card => {
+    observer.observe(card);
+  });
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.background = 'rgba(10,10,15,0.98)';
+    } else {
+      nav.style.background = 'linear-gradient(to bottom, rgba(10,10,15,0.95), transparent)';
+    }
+  });
+</script>
+</body>
+</html>
